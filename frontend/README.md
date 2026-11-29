@@ -12,7 +12,7 @@
 2. Скачать проект:
    ```bash
    git clone https://github.com/HideoSxy/CTF-Team-2-Project.git
-   cd CTF-Team-2-Project
+   cd CTF-Team-2-Project/frontend
    ```
 3. Установить зависимости:
    ```bash
