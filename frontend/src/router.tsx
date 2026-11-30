@@ -4,6 +4,8 @@ import { Landing } from './pages/Landing'
 import { Login } from './pages/Login';
 import { Register } from './pages/Register';
 import { Topics } from './pages/Topics'
+import { Rating } from './pages/Rating'
+import { Profile } from './pages/Profile'
 
 /**
  * Все страницы подключаются здесь, внутри children корневого маршрута с Layout
@@ -17,6 +19,8 @@ export const router = createBrowserRouter([
       { path: 'login', element: <Login /> },
       { path: 'register', element: <Register /> },
       { path: 'topics', element: <Topics /> },
+      { path: 'rating', element: <Rating /> },
+  { path: 'profile', element: <Profile /> },
       // сюда добавляются новые страницы: /login, /register, /topics, ...
     ],
   },
