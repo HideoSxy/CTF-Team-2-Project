@@ -1,10 +1,7 @@
 import { Link, useLocation } from 'react-router'
 import { Icon } from './Icon'
 import { ThemeToggle } from './ThemeToggle'
-
-// Пример: пока захардкодим "залогинен", чтобы вы могли посмотреть, как это выглядит
-// В будущем это будет браться из контекста авторизации (AuthContext)
-const isAuthenticated = false; 
+import { useAuth } from '../auth/AuthContext'
 
 const outlineBtn =
   'inline-flex items-center justify-center rounded-[10px] border border-line-strong px-6 py-3 text-base font-semibold text-fg transition-colors hover:bg-fg/5 max-sm:px-4'
@@ -14,6 +11,7 @@ const primaryBtn =
 
 export function Header() {
   const location = useLocation()
+  const { isAuthenticated } = useAuth()
   
   // Проверяем, страница авторизации или нет
   const isAuthPage = location.pathname === '/login' || location.pathname === '/register'
@@ -56,7 +54,7 @@ export function Header() {
               A
             </div>
             <span className="text-base font-medium text-fg max-sm:hidden">alexus</span>
-            <Icon name="chevron-down" size={16} className="text-muted" />
+            <Icon name="chevronDown" size={16} className="text-muted" />
           </button>
         ) : (
           // Если НЕ залогинен и НЕ на странице авторизации: Кнопки Войти/Регистрация
