@@ -9,5 +9,15 @@ dependencies = [
     "sqlalchemy>=2.0,<3.0",
     "psycopg[binary]>=3.2,<4.0",
     "alembic",
-    "pydantic-settings"
+    "pydantic-settings",
+    "pydantic[email]>=2,<3",
+    "pwdlib[argon2]",
 ]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["app", "app.*"]
