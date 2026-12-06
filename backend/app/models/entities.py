@@ -3,6 +3,7 @@ import uuid
 from datetime import datetime
 
 from sqlalchemy import (
+    Index,
     BigInteger,
     Boolean,
     CheckConstraint,
@@ -34,10 +35,10 @@ class User(Base):
 
     id: Mapped[uuid.UUID] = uuid_pk()
     username: Mapped[str] = mapped_column(
-        String(50), unique=True
+        String(50)
     )
     email: Mapped[str] = mapped_column(
-        String(254), unique=True
+        String(254)
     )
     password_hash: Mapped[str] = mapped_column(Text)
     role: Mapped[str] = mapped_column(
@@ -48,6 +49,16 @@ class User(Base):
     )
 
     __table_args__ = (
+        Index(
+            "uq_users_username_ci",
+            func.lower(username),
+            unique=True,
+        ),
+        Index(
+            "uq_users_email_ci",
+            func.lower(email),
+            unique=True,
+        ),
         CheckConstraint(
             "role IN ('user', 'admin')",
             name="ck_users_role",
