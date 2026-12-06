@@ -1,0 +1,19 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+
+# Переменные окружения
+.env
+.env.*
+!.env.example
+
+# Кэш инструментов
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Сборка Python
+*.egg-info/
+build/
+dist/
