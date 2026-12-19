@@ -90,6 +90,13 @@ export function Header() {
                   >
                     Профиль
                   </Link>
+                  <Link
+                    to="/settings"
+                    onClick={() => setIsMenuOpen(false)}
+                    className="block px-4 py-2 text-base text-fg hover:bg-fg/5 transition-colors"
+                  >
+                    Настройки
+                  </Link>
                   <button
                     type="button"
                     onClick={handleLogout}
