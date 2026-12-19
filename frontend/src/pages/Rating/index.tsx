@@ -34,7 +34,7 @@ function Row({ entry, isMe = false }: { entry: RatingEntry; isMe?: boolean }) {
 }
 
 export function Rating() {
-  const { data, error } = useAsync(getRating)
+  const { data, error } = useAsync((signal) => getRating(signal), [])
 
   return (
     <div className="mx-auto w-full max-w-[1040px] px-6 py-14">
@@ -61,7 +61,7 @@ export function Rating() {
               {data.top.map((entry) => (
                 <Row key={entry.rank} entry={entry} />
               ))}
-              {data.me.rank > 10 && (
+              {data.me && data.me.rank > 10 && (
                 <>
                   <tr aria-hidden="true" className="border-t border-line">
                     <td colSpan={3} className="py-1 text-center text-muted">···</td>

@@ -1,4 +1,6 @@
 import type { ReactNode } from 'react'
+import { Navigate } from 'react-router'
+import { useAuth } from '../../auth/AuthContext'
 import { getProfile } from '../../api/stats'
 import { useAsync } from '../../hooks/useAsync'
 import type { Difficulty } from '../../types/stats'
@@ -22,7 +24,22 @@ function Card({ title, children, className = '' }: { title?: string; children: R
 }
 
 export function Profile() {
-  const { data: p, error } = useAsync(getProfile)
+  const { isAuthenticated, isLoading } = useAuth()
+
+  if (isLoading) {
+    return (
+      <div role="status" className="mx-auto w-full max-w-[1040px] px-6 py-14 text-muted">
+        Загрузка…
+      </div>
+    )
+  }
+  if (!isAuthenticated) return <Navigate to="/login" replace />
+
+  return <ProfileContent />
+}
+
+function ProfileContent() {
+  const { data: p, error } = useAsync((signal) => getProfile(signal), [])
 
   if (!p) {
     return (
@@ -32,7 +49,7 @@ export function Profile() {
     )
   }
 
-  const pct = Math.round((p.solved / p.totalTasks) * 100)
+  const pct = p.totalTasks ? Math.round((p.solved / p.totalTasks) * 100) : 0
   // В макете категории идут по колонкам: сначала левая, потом правая.
   const half = Math.ceil(p.categories.length / 2)
   const cats = Array.from({ length: half }, (_, i) => [p.categories[i], p.categories[i + half]])

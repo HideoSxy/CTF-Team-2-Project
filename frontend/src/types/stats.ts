@@ -8,7 +8,7 @@ export interface RatingEntry {
 
 export interface RatingData {
   top: RatingEntry[]
-  me: RatingEntry
+  me: RatingEntry | null
 }
 
 export interface HistoryItem {
