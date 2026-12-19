@@ -5,19 +5,28 @@ interface AsyncState<T> {
   error: string | null
 }
 
-/** Вызывает load один раз и хранит данные/ошибку. load должна быть стабильной (функция из src/api). */
-export function useAsync<T>(load: () => Promise<T>): AsyncState<T> {
+/** Вызывает load при монтировании и при смене deps, отменяет запрос при размонтировании. */
+export function useAsync<T>(
+  load: (signal: AbortSignal) => Promise<T>,
+  deps: readonly unknown[],
+): AsyncState<T> {
   const [state, setState] = useState<AsyncState<T>>({ data: null, error: null })
 
   useEffect(() => {
-    let alive = true
-    load()
-      .then((data) => alive && setState({ data, error: null }))
-      .catch(() => alive && setState({ data: null, error: 'Не удалось загрузить данные. Попробуйте позже.' }))
-    return () => {
-      alive = false
-    }
-  }, [load])
+    const controller = new AbortController()
+    setState({ data: null, error: null })
+    load(controller.signal)
+      .then((data) => setState({ data, error: null }))
+      .catch((error: unknown) => {
+        if (controller.signal.aborted) return
+        setState({
+          data: null,
+          error: error instanceof Error ? error.message : 'Не удалось загрузить данные.',
+        })
+      })
+    return () => controller.abort()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, deps)
 
   return state
 }
