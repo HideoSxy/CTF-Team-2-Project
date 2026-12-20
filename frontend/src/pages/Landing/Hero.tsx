@@ -28,6 +28,11 @@ export function Hero() {
       >
         Начать
       </Link>
+      {!isAuthenticated && (
+        <Link to="/topics" className="font-medium text-accent-ink hover:underline">
+          Посмотреть задания
+        </Link>
+      )}
     </section>
   )
 }

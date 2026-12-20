@@ -1,6 +1,7 @@
 from uuid import UUID
 
 from fastapi import APIRouter
+from fastapi.responses import FileResponse
 from sqlalchemy import select
 
 from app.api.content.common import (
@@ -12,6 +13,7 @@ from app.api.content.common import (
     visible_challenges,
     visible_materials,
 )
+from app.core.challenge_files import public_file
 from app.models.entities import Challenge, ChallengeFile, Material, MaterialChallenge
 from app.schemas.content import (
     ChallengeDetail,
@@ -79,4 +81,23 @@ def get_challenge(challenge_id: UUID, db: DbSession):
         points=challenge.points,
         files=[ChallengeFileResponse.model_validate(item) for item in files],
         materials=[MaterialSummary.model_validate(item) for item in materials],
+    )
+
+
+@router.get("/challenges/{challenge_id}/files/{file_id}", response_class=FileResponse)
+def download_challenge_file(challenge_id: UUID, file_id: UUID, db: DbSession):
+    file = db.scalar(
+        visible_challenges()
+        .join(ChallengeFile, ChallengeFile.challenge_id == Challenge.id)
+        .where(Challenge.id == challenge_id, ChallengeFile.id == file_id)
+        .with_only_columns(ChallengeFile)
+    )
+    path = public_file(file.storage_key) if file else None
+    if path is None:
+        raise not_found("File not found")
+    return FileResponse(
+        path,
+        media_type=file.content_type,
+        filename=file.filename,
+        headers={"X-Content-Type-Options": "nosniff", "Cache-Control": "no-store"},
     )

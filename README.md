@@ -65,7 +65,12 @@ py -3.14 -m venv .venv
 
 ```powershell
 .\.venv\Scripts\python.exe -m alembic upgrade head
+.\.venv\Scripts\python.exe -m app.import_challenges only-in-stegsolve
 ```
+
+Вторая команда загружает «Только в StegSolve» вместе с исходным PNG.
+После запуска фронтенда откройте [Темы](http://127.0.0.1:5173/topics) и выберите Misc.
+Повторная загрузка обновляет то же задание.
 
 Подробнее – в [backend/README.md](backend/README.md).
 

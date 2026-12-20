@@ -1,3 +1,4 @@
+from hashlib import sha256
 from types import SimpleNamespace
 from uuid import uuid4
 
@@ -7,6 +8,8 @@ from sqlalchemy import delete
 from sqlalchemy.orm import Session
 
 from app.core.database import engine, get_db
+from app.core.challenge_files import public_file
+from app.import_challenges import import_challenge
 from app.main import app
 from app.models.entities import (
     Category,
@@ -233,6 +236,60 @@ def content_client(db, seeded):
             yield test_client
     finally:
         app.dependency_overrides.pop(get_db, None)
+
+
+def test_import_and_download_stegsolve(db, content_client, seeded):
+    task_id = import_challenge(db, "only-in-stegsolve")
+    url = f"/api/v1/challenges/{task_id}"
+    first = content_client.get(url).json()
+    assert import_challenge(db, "only-in-stegsolve") == task_id
+    assert content_client.get(url).json() == first
+    assert first["title"] == "Только в StegSolve"
+    assert first["difficulty"] == "easy"
+    assert first["points"] == 100
+    assert "flag_digest" not in first
+
+    categories = content_client.get("/api/v1/categories").json()
+    misc, = [c for c in categories if c["slug"] == "misc"]
+    topic, = content_client.get(f"/api/v1/topics?category_id={misc['id']}").json()
+    page = content_client.get(f"/api/v1/challenges?topic_id={topic['id']}").json()
+    assert page["total"] == 1
+    assert page["items"][0]["id"] == str(task_id)
+    attachment, = first["files"]
+    assert "storage_key" not in attachment
+    assert attachment["filename"] == "image.png"
+    file_url = f"{url}/files/{attachment['id']}"
+    response = content_client.get(file_url)
+    assert response.status_code == 200
+    assert response.headers["content-type"] == "image/png"
+    assert "attachment" in response.headers["content-disposition"]
+    assert len(response.content) == attachment["size_bytes"]
+    assert sha256(response.content).hexdigest() == (
+        "5cf2416a214300e5c7aaedd760eff77a0152a36cd7447ac0c71821046a5d9e8f"
+    )
+    wrong_task = seeded.challenges["sqli"].id
+    assert content_client.get(f"/api/v1/challenges/{wrong_task}/files/{attachment['id']}").status_code == 404
+
+    challenge = db.get(Challenge, task_id)
+    section = db.get(Topic, challenge.topic_id)
+    for entity in (challenge, section, db.get(Category, section.category_id)):
+        entity.status = "draft"
+        db.flush()
+        assert content_client.get(file_url).status_code == 404
+        with pytest.raises(ValueError):
+            import_challenge(db, "only-in-stegsolve")
+        entity.status = "published"
+        db.flush()
+
+
+@pytest.mark.parametrize("key", [
+    "only-in-stegsolve/challenge.json",
+    "only-in-stegsolve/public/../challenge.json",
+    "../.env",
+    "only-in-stegsolve/public/missing.png",
+])
+def test_only_public_challenge_attachments(key):
+    assert public_file(key) is None
 
 
 def test_categories_hide_drafts_and_sort_by_name(content_client):

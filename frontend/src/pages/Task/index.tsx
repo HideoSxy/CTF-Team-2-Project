@@ -1,4 +1,4 @@
-import { useCallback, useState, type ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 import { Link, useParams } from 'react-router'
 import { useForm } from 'react-hook-form'
 import { ArrowLeft, ArrowRight, Check, Circle, Download, Eye, EyeOff, File, FileText, Flag, Lightbulb, Send } from 'lucide-react'
@@ -32,20 +32,24 @@ function Section({ icon, title, children }: { icon: ReactNode; title: string; ch
 }
 
 function FileRow({ file }: { file: TaskFile }) {
+  const preview = file.contentType === 'image/png' || file.contentType === 'image/jpeg'
   return (
-    <li className="flex items-center gap-3 rounded-lg border border-line bg-inset px-4 py-3">
-      <File size={18} className="shrink-0 text-muted" aria-hidden="true" />
-      <span className="min-w-0 flex-1 truncate text-base text-fg">{file.name}</span>
-      <span className="text-base text-muted">{formatSize(file.size)}</span>
-      <a
-        href={file.url}
-        download={file.name}
-        aria-label={`Скачать ${file.name}`}
-        className="inline-flex items-center gap-1.5 rounded-lg border border-accent px-3 py-1.5 text-base text-accent-ink transition-colors hover:bg-accent/10"
-      >
-        <Download size={16} aria-hidden="true" />
-        Скачать
-      </a>
+    <li className="overflow-hidden rounded-xl border border-line bg-inset">
+      {preview && <img src={file.url} alt={`Вложение задания — ${file.name}`} className="max-h-96 w-full object-contain" />}
+      <div className="flex flex-wrap items-center gap-3 px-4 py-3">
+        <File size={18} className="shrink-0 text-muted" aria-hidden="true" />
+        <span className="min-w-16 flex-1 truncate text-base text-fg">{file.name}</span>
+        <span className="text-base text-muted">{formatSize(file.size)}</span>
+        <a
+          href={file.url}
+          download={file.name}
+          aria-label={`Скачать ${file.name}`}
+          className="inline-flex items-center gap-1.5 rounded-lg border border-accent px-3 py-1.5 text-base text-accent-ink transition-colors hover:bg-accent/10"
+        >
+          <Download size={16} aria-hidden="true" />
+          Скачать
+        </a>
+      </div>
     </li>
   )
 }
@@ -177,45 +181,53 @@ function NavButton({ to, label, children }: { to: string | null; label: string; 
 
 function TaskView({ task }: { task: TaskData }) {
   const base = `/topics/${task.topicId}/tasks`
-  const prev = task.number > 1 ? `${base}/${task.number - 1}` : null
-  const next = task.number < task.total ? `${base}/${task.number + 1}` : null
+  const prev = task.number > 1 ? `${base}/${task.published?.previousId ?? task.number - 1}` : null
+  const next = task.number < task.total ? `${base}/${task.published?.nextId ?? task.number + 1}` : null
 
   return (
-    <div className="mx-auto w-full max-w-[1040px] space-y-4 px-6 py-14">
+    <div className="mx-auto w-full max-w-[1040px] space-y-4 px-6 py-9">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <nav aria-label="Навигация" className="flex flex-wrap items-center gap-2 text-base text-muted">
           <Link to="/topics" className="hover:text-fg">Темы</Link>
           <span aria-hidden="true">/</span>
-          <span>{task.topicName}</span>
+          {task.published
+            ? <Link to={`/topics?category=${task.published.categoryId}`} className="hover:text-fg">{task.topicName}</Link>
+            : <span>{task.topicName}</span>}
           <span aria-hidden="true">/</span>
           <span aria-current="page" className="text-fg">{task.title}</span>
         </nav>
-        <div className="flex items-center gap-2">
+        {task.total > 1 && <div className="flex items-center gap-2">
           <NavButton to={prev} label="Предыдущее задание"><ArrowLeft size={18} /></NavButton>
           <span className="text-base text-soft" aria-label={`Задание ${task.number} из ${task.total}`}>
             {task.number} / {task.total}
           </span>
           <NavButton to={next} label="Следующее задание"><ArrowRight size={18} /></NavButton>
-        </div>
+        </div>}
       </div>
 
       <h1 className="border-l-4 border-accent pl-4 text-4xl font-bold text-fg">{task.title}</h1>
       <div className="flex flex-wrap items-center gap-3 pl-5">
         <span className={`rounded-md px-2.5 py-0.5 text-base font-semibold ${pill[task.difficulty]}`}>{task.difficulty}</span>
         <span className="rounded-md bg-fg/10 px-2.5 py-0.5 text-base text-soft">{task.topicName}</span>
-        <span className={`inline-flex items-center gap-1.5 text-base ${task.solved ? 'text-accent-ink' : 'text-muted'}`}>
-          {task.solved ? <Check size={16} aria-hidden="true" /> : <Circle size={16} aria-hidden="true" />}
-          {task.solved ? 'Выполнено' : 'Не выполнено'}
-        </span>
+        {task.published ? (
+          <span className="font-semibold text-accent-ink">{task.published.points} баллов</span>
+        ) : (
+          <span className={`inline-flex items-center gap-1.5 text-base ${task.solved ? 'text-accent-ink' : 'text-muted'}`}>
+            {task.solved ? <Check size={16} aria-hidden="true" /> : <Circle size={16} aria-hidden="true" />}
+            {task.solved ? 'Выполнено' : 'Не выполнено'}
+          </span>
+        )}
       </div>
 
-      <div className="space-y-6 rounded-2xl border border-line bg-surface p-6">
+      <div className={`grid min-w-0 items-start gap-8 rounded-2xl border border-line bg-surface p-5 sm:p-7 ${
+        task.files.length > 0 ? 'md:grid-cols-2' : ''
+      }`}>
         <Section icon={<FileText size={20} aria-hidden="true" />} title="Описание">
-          <p className="text-base leading-relaxed text-soft">{task.description}</p>
+          <p className="whitespace-pre-wrap wrap-anywhere text-base leading-relaxed text-soft">{task.description}</p>
         </Section>
 
         {task.files.length > 0 && (
-          <div className="border-t border-line pt-6">
+          <div className="min-w-0">
             <Section icon={<File size={20} aria-hidden="true" />} title="Файлы">
               <ul className="space-y-2">
                 {task.files.map((f) => (
@@ -227,7 +239,7 @@ function TaskView({ task }: { task: TaskData }) {
         )}
 
         {task.hints.length > 0 && (
-          <div className="border-t border-line pt-6">
+          <div className="col-span-full border-t border-line pt-6">
             <Section icon={<Lightbulb size={20} aria-hidden="true" />} title="Подсказки">
               <Hints hints={task.hints} />
             </Section>
@@ -235,15 +247,18 @@ function TaskView({ task }: { task: TaskData }) {
         )}
       </div>
 
-      <FlagAnswer task={task} />
+      {task.published ? (
+        <Link to={`/topics?category=${task.published.categoryId}`} className="inline-flex items-center gap-2 text-accent-ink hover:underline">
+          <ArrowLeft size={18} aria-hidden="true" /> К заданиям
+        </Link>
+      ) : <FlagAnswer task={task} />}
     </div>
   )
 }
 
 export function Task() {
   const { topicId = '', taskId = '' } = useParams()
-  const load = useCallback(() => getTask(topicId, taskId), [topicId, taskId])
-  const { data, error } = useAsync(load)
+  const { data, error } = useAsync(signal => getTask(topicId, taskId, signal), [topicId, taskId])
 
   if (!data) {
     return (
