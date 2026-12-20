@@ -1,57 +1,72 @@
-import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from 'react'
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+  type ReactNode,
+} from 'react';
+import { getMe, type UserPublic } from '../api/auth';
 
 type AuthValue = {
-  isAuthenticated: boolean
-  /** Отметить пользователя как вошедшего (вызывается после успешного ответа сервера) */
-  login: () => void
-  /** Выйти из аккаунта */
-  logout: () => void
-}
+  user: UserPublic | null;
+  isAuthenticated: boolean;
+  isLoading: boolean;
+  login: (token: string) => Promise<void>;
+  logout: () => void;
+};
 
-const STORAGE_KEY = 'auth'
+const AuthContext = createContext<AuthValue | null>(null);
 
-const AuthContext = createContext<AuthValue | null>(null)
-
-function readStored(): boolean {
-  try {
-    return localStorage.getItem(STORAGE_KEY) === '1'
-  } catch {
-    return false
-  }
-}
-
-/**
- * Состояние авторизации. Пока бэкенда нет, оно хранится в localStorage (ключ `auth`).
- * Когда появится бэкенд, меняется только внутренность этого файла: начальное значение будет приходить с сервера.
- */
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const [isAuthenticated, setIsAuthenticated] = useState(readStored)
+  const [user, setUser] = useState<UserPublic | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
 
-  const login = useCallback(() => {
-    try {
-      localStorage.setItem(STORAGE_KEY, '1')
-    } catch {
-      /* localStorage может быть недоступен – состояние живёт до перезагрузки страницы */
+  // При загрузке сайта: если в localStorage есть access_token — подтягиваем пользователя
+  useEffect(() => {
+    const token = localStorage.getItem('access_token');
+    if (!token) {
+      setIsLoading(false);
+      return;
     }
-    setIsAuthenticated(true)
-  }, [])
+
+    getMe()
+      .then((u) => setUser(u))
+      .catch(() => {
+        localStorage.removeItem('access_token');
+        setUser(null);
+      })
+      .finally(() => setIsLoading(false));
+  }, []);
+
+  const login = useCallback(async (token: string) => {
+    localStorage.setItem('access_token', token);
+    const u = await getMe();
+    setUser(u);
+  }, []);
 
   const logout = useCallback(() => {
-    try {
-      localStorage.removeItem(STORAGE_KEY)
-    } catch {
-      /* см. выше */
-    }
-    setIsAuthenticated(false)
-  }, [])
+    localStorage.removeItem('access_token');
+    setUser(null);
+  }, []);
 
-  const value = useMemo(() => ({ isAuthenticated, login, logout }), [isAuthenticated, login, logout])
+  const value = useMemo(
+    () => ({
+      user,
+      isAuthenticated: user !== null,
+      isLoading,
+      login,
+      logout,
+    }),
+    [user, isLoading, login, logout]
+  );
 
-  return <AuthContext value={value}>{children}</AuthContext>
+  return <AuthContext value={value}>{children}</AuthContext>;
 }
 
 export function useAuth(): AuthValue {
-  const ctx = useContext(AuthContext)
-  if (!ctx) throw new Error('useAuth нужно вызывать внутри <AuthProvider>')
-  return ctx
+  const ctx = useContext(AuthContext);
+  if (!ctx) throw new Error('useAuth нужно вызывать внутри <AuthProvider>');
+  return ctx;
 }

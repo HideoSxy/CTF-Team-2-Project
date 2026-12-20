@@ -6,6 +6,8 @@ import { Register } from './pages/Register'
 import { Topics } from './pages/Topics'
 import { Rating } from './pages/Rating'
 import { Profile } from './pages/Profile'
+import { Task } from './pages/Task'
+import { Settings } from './pages/Settings'
 import { Contacts } from './pages/Contacts'
 import { DisseminationConsent, PersonalDataConsent, Privacy, Terms } from './pages/Legal'
 
@@ -19,6 +21,8 @@ export const router = createBrowserRouter([
       { path: 'topics', element: <Topics /> },
       { path: 'rating', element: <Rating /> },
       { path: 'profile', element: <Profile /> },
+      { path: 'topics/:topicId/tasks/:taskId', element: <Task /> },
+      { path: 'settings', element: <Settings /> },
       { path: 'contacts', element: <Contacts /> },
       { path: 'privacy', element: <Privacy /> },
       { path: 'personal-data-consent', element: <PersonalDataConsent /> },

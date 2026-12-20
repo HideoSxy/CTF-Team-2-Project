@@ -1,4 +1,5 @@
 from typing import Annotated
+from secrets import token_urlsafe
 
 from fastapi import APIRouter, Depends, HTTPException, status
 from psycopg.errors import UniqueViolation
@@ -6,12 +7,24 @@ from pwdlib import PasswordHash
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
+
+from fastapi import Response
+from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
+from jwt import InvalidTokenError
+from pwdlib.exceptions import HashVerificationError, UnknownHashError
+from sqlalchemy import func, select
+from app.core.security import (
+    ACCESS_TOKEN_LIFETIME, decode_access_token, get_jwt_key, issue_access_token,
+)
+from app.schemas.users import AccessToken, UserLogin
 from app.core.database import get_db
 from app.models.entities import User
 from app.schemas.users import UserPublic, UserRegister
 
 router = APIRouter(prefix="/auth", tags=["Auth"])
 password_hasher = PasswordHash.recommended()
+dummy_password_hash = password_hasher.hash(token_urlsafe(32))
+bearer_scheme = HTTPBearer(auto_error=False, bearerFormat="JWT")
 registration_conflicts = {
     "uq_users_username_ci": "Username is already registered",
     "uq_users_email_ci": "Email is already registered",
@@ -47,3 +60,71 @@ def register(
         raise
 
     return response
+
+def unauthorized(detail: str) -> HTTPException:
+    return HTTPException(
+        status.HTTP_401_UNAUTHORIZED,
+        detail=detail,
+        headers={"WWW-Authenticate": "Bearer"},
+    )
+
+
+@router.post(
+    "/login",
+    responses={
+        401: {"description": "Invalid login or password"},
+        503: {"description": "Token authentication is not configured"},
+    },
+)
+def login(
+    data: UserLogin,
+    response: Response,
+    key: Annotated[str, Depends(get_jwt_key)],
+    db: Annotated[Session, Depends(get_db)],
+) -> AccessToken:
+    identity = User.email if "@" in data.login else User.username
+    user = db.scalar(select(User).where(func.lower(identity) == func.lower(data.login)))
+    password_hash = user.password_hash if user is not None else dummy_password_hash
+    try:
+        password_matches = password_hasher.verify(
+            data.password.get_secret_value(), password_hash
+        )
+    except (HashVerificationError, UnknownHashError):
+        password_matches = False
+
+    if user is None or not password_matches:
+        raise unauthorized("Invalid login or password")
+
+    response.headers["Cache-Control"] = "no-store"
+    return AccessToken(
+        access_token=issue_access_token(user.id, key),
+        expires_in=int(ACCESS_TOKEN_LIFETIME.total_seconds()),
+    )
+
+
+def get_current_user(
+    credentials: Annotated[HTTPAuthorizationCredentials | None, Depends(bearer_scheme)],
+    db: Annotated[Session, Depends(get_db)],
+) -> User:
+    if credentials is None:
+        raise unauthorized("Bearer token required")
+
+    try:
+        user_id = decode_access_token(credentials.credentials, get_jwt_key())
+    except (InvalidTokenError, ValueError):
+        raise unauthorized("Invalid or expired access token") from None
+
+    user = db.get(User, user_id)
+    if user is None:
+        raise unauthorized("Invalid or expired access token")
+    return user
+
+@router.get(
+    "/me",
+    response_model=UserPublic,
+    responses={401: {"description": "Invalid or expired token"}},
+)
+def get_me(
+    user: Annotated[User, Depends(get_current_user)],
+) -> UserPublic:
+    return UserPublic.model_validate(user)

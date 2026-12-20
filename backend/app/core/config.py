@@ -1,3 +1,4 @@
+from pydantic import Field, SecretStr
 
 from pathlib import Path
 
@@ -14,6 +15,8 @@ class Settings(BaseSettings):
     postgres_db: str = "ctf_workbench"
     postgres_user: str = "ctf_app"
     postgres_password: str
+
+    auth_jwt_secret: SecretStr | None = Field(default=None, min_length=32)
 
     model_config = SettingsConfigDict(
         env_file=BACKEND_DIR / ".env",

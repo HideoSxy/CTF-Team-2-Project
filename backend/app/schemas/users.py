@@ -1,3 +1,5 @@
+from typing import Literal
+from pydantic import TypeAdapter
 from datetime import datetime
 from uuid import UUID
 
@@ -27,3 +29,27 @@ class UserPublic(BaseModel):
     email: str
     role: str
     created_at: datetime
+
+class UserLogin(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    login: str = Field(min_length=1, max_length=254)
+    password: SecretStr = Field(min_length=1, max_length=128)
+
+    @field_validator("login")
+    @classmethod
+    def clean_login(cls, value: str) -> str:
+        value = value.strip()
+        if not value:
+            raise ValueError("Login is required")
+        if "@" in value:
+            value = str(TypeAdapter(EmailStr).validate_python(value))
+            if len(value) > 254:
+                raise ValueError("Email is too long")
+        return value
+
+
+class AccessToken(BaseModel):
+    access_token: str
+    token_type: Literal["bearer"] = "bearer"
+    expires_in: int

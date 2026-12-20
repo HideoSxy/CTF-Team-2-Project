@@ -1,7 +1,9 @@
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
-import { Link } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 import { User, Lock, Eye, EyeOff } from 'lucide-react';
+import { loginUser } from '../../api/auth';
+import { useAuth } from '../../auth/AuthContext';
 
 type LoginFormData = {
   login: string;
@@ -11,6 +13,9 @@ type LoginFormData = {
 export function LoginForm() {
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+  const [serverError, setServerError] = useState<string | null>(null);
+  const navigate = useNavigate();
+  const { login } = useAuth();
 
   const {
     register,
@@ -18,16 +23,19 @@ export function LoginForm() {
     formState: { errors },
   } = useForm<LoginFormData>();
 
-  const onSubmit = (data: LoginFormData) => {
+  const onSubmit = async (data: LoginFormData) => {
     setIsLoading(true);
-    console.log('Данные формы:', data);
+    setServerError(null);
 
-    // Имитация запроса (задержка 1 секунда)
-    setTimeout(() => {
+    try {
+      const tokenData = await loginUser(data.login, data.password);
+      await login(tokenData.access_token);
+      navigate('/');
+    } catch (err) {
+      setServerError(err instanceof Error ? err.message : 'Произошла ошибка');
+    } finally {
       setIsLoading(false);
-      // Здесь пока ничего не делаем, чтобы не было ложных ошибок
-      // или можно вывести alert: alert('Форма отправлена!');
-    }, 1000);
+    }
   };
 
   return (
@@ -96,6 +104,13 @@ export function LoginForm() {
             </p>
           )}
         </div>
+
+        {/* Ошибка от сервера */}
+        {serverError && (
+          <div className="text-danger text-base text-center bg-danger/10 p-2 rounded-lg">
+            {serverError}
+          </div>
+        )}
 
         {/* Кнопка отправки */}
         <button

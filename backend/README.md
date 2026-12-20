@@ -73,3 +73,36 @@ psql -U ctf_app -h localhost -d ctf_workbench
 Текущая версия схемы содержит 10 основных таблиц платформы: users, categories, topics, materials, challenges, material_challenges, challenge_files, material_progress, submissions, solves.
 
 Новые изменения структуры БД вносятся через SQLAlchemy-модели и отдельные миграции Alembic. Уже применённые и опубликованные миграции не редактируем без согласования.
+
+# API контента
+
+Публичные read-only ручки (без авторизации), префикс `/api/v1`:
+
+| Метод | Путь | Что возвращает |
+| --- | --- | --- |
+| GET | `/categories` | Опубликованные категории |
+| GET | `/topics?category_id=<uuid>` | Опубликованные темы категории |
+| GET | `/topics/{topic_id}` | Тема по id |
+| GET | `/materials?topic_id=<uuid>&limit=&offset=` | Список опубликованных материалов |
+| GET | `/materials/{material_id}` | Материал с `content_md` и связанными заданиями |
+| GET | `/challenges?topic_id=<uuid>&limit=&offset=` | Каталог опубликованных заданий |
+| GET | `/challenges/{challenge_id}` | Задание с описанием, файлами и связанными материалами |
+
+Правила:
+
+- пользователю видно только опубликованное (`status = 'published'`), причём и сама сущность,
+  и её родители (тема, категория) тоже должны быть опубликованы;
+- черновик или сущность со скрытым родителем отдают `404`;
+- списки материалов и заданий пагинируются: `limit` от 1 до 100 (по умолчанию 20),
+  `offset` от 0; ответ имеет вид `{"items": [...], "total": N, "limit": 20, "offset": 0}`;
+- `flag_digest` и `storage_key` никогда не попадают в публичные ответы.
+
+# Тесты
+
+Нужна запущенная PostgreSQL с применёнными миграциями: тесты работают с реальной БД
+и откатывают свои изменения после каждого теста.
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -e ".[dev]"
+.\.venv\Scripts\python.exe -m pytest ..\tests -q
+```
