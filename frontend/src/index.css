@@ -30,14 +30,14 @@
   --surface: #ffffff;
   --inset: #f1f5f5;
   --fg: #0e1a19;
-  --soft: #3d4f4d;
-  --muted: #5b6e6c;
+  --soft: #2c3d3b;
+  --muted: #465855;
   --line: rgb(0 0 0 / 0.09);
   --line-strong: rgb(0 0 0 / 0.2);
   --field: rgb(0 0 0 / 0.14);
   --band: rgb(0 0 0 / 0.07);
   --accent: #20b2aa;
-  --accent-ink: #0b8f88;
+  --accent-ink: #087770;
   --danger: #c0323c;
   --warning: #936c09;
   --info: #3269ba;
@@ -115,3 +115,4 @@ body {
     transition: none !important;
   }
 }
+

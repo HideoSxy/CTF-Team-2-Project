@@ -2,7 +2,6 @@ import { Hero } from './Hero'
 import { TerminalWindow } from './TerminalWindow'
 import { WhatIsCtf } from './WhatIsCtf'
 import { FirstFlag } from './FirstFlag'
-import { Creators } from './Creators'
 
 export function Landing() {
   return (
@@ -13,7 +12,6 @@ export function Landing() {
       </section>
       <WhatIsCtf />
       <FirstFlag />
-      <Creators />
     </>
   )
 }
