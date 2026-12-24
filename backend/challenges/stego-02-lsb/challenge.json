@@ -1,0 +1,18 @@
+{
+  "category": {
+    "slug": "misc",
+    "name": "Misc"
+  },
+  "topic": {
+    "slug": "image-steganography",
+    "name": "Стеганография в изображениях"
+  },
+  "title": "Пиксельный рисунок",
+  "description_md": "Картинка выглядит почти пустой, но автор спрятал текст в незаметных изменениях цвета. Извлеките сообщение и сдайте флаг в формате `flag{...}`.",
+  "difficulty": "easy",
+  "points": 100,
+  "flag_digest": "0afc9b90cc98c38791da89945e7b6c806df14b45a0a0fdce38b341cc045b16d6",
+  "files": [
+    "pixel-art.png"
+  ]
+}

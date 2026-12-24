@@ -1,0 +1,18 @@
+{
+  "category": {
+    "slug": "misc",
+    "name": "Misc"
+  },
+  "topic": {
+    "slug": "file-metadata-steganography",
+    "name": "Стеганография в метаданных"
+  },
+  "title": "Афиша",
+  "description_md": "В школьном архиве нашли почти пустую афишу. Архивариус помнит, что автор оставил к ней короткую приписку. Отыщите её и сдайте флаг в формате `flag{...}`.",
+  "difficulty": "easy",
+  "points": 100,
+  "flag_digest": "1777ee30a32a2ca3553b07a9e9fbd62e37fc9dbae202da4bcf3c2a6b76ec4fb1",
+  "files": [
+    "poster.png"
+  ]
+}

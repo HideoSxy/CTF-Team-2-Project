@@ -1,0 +1,18 @@
+{
+  "category": {
+    "slug": "reverse",
+    "name": "Reverse"
+  },
+  "topic": {
+    "slug": "strings-and-binary-inspection",
+    "name": "Строки и исследование бинарных файлов"
+  },
+  "title": "B1 — Разминка",
+  "description_md": "Программа просит пароль. Он где-то рядом — возможно, ближе, чем кажется.\n\n**Флаг:** печатается программой при верном пароле.",
+  "difficulty": "easy",
+  "points": 100,
+  "flag_digest": "41822007a96f3fd8542dc37d4867a6cd7e86788bdacb2a0cf5d5c4ea0e05704f",
+  "files": [
+    "task"
+  ]
+}

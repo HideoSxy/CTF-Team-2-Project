@@ -1,0 +1,18 @@
+{
+  "category": {
+    "slug": "reverse",
+    "name": "Reverse"
+  },
+  "topic": {
+    "slug": "xor-reversing",
+    "name": "XOR и обратные преобразования"
+  },
+  "title": "B2 — Ключ",
+  "description_md": "Программа чем-то недовольна. Внутри — массив байт и одно маленькое число. Этого достаточно.\n\n**Флаг:** правильный ввод и есть флаг.",
+  "difficulty": "easy",
+  "points": 100,
+  "flag_digest": "20f7def3149031ea634159402cd3e9df20f9576c28ef09844fa5e685b2e396dc",
+  "files": [
+    "task"
+  ]
+}
