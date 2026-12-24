@@ -1,0 +1,11 @@
+2026-12-13T10:00:01Z r2.edge.lab ROUTER: note="7472346333"
+2026-12-13T10:00:05Z r4.edge.lab ROUTER: config saved
+2026-12-13T10:00:01Z r4.edge.lab ROUTER: note="335f683070"
+2026-12-13T10:00:04Z r3.edge.lab ROUTER: config saved
+2026-12-13T09:59:41Z r5.edge.lab NTP: sync ok
+2026-12-13T10:00:01Z r5.edge.lab ROUTER: note="737d"
+2026-12-13T09:59:40Z r1.edge.lab NTP: sync ok
+2026-12-13T10:00:01Z r1.edge.lab ROUTER: note="666c61677b"
+2026-12-13T09:58:13Z r4.edge.lab ROUTER: link eth0 up
+2026-12-13T10:00:01Z r3.edge.lab ROUTER: note="5f72307574"
+2026-12-13T09:58:12Z r2.edge.lab ROUTER: link eth1 up
