@@ -1,10 +1,10 @@
-"""Массовый импорт подготовленных CTF-заданий в базу данных.
+"""Массовый импорт CTF-заданий и учебных материалов в базу данных.
 
-Запускать из каталога backend с активированным виртуальным окружением проекта:
+Запускать из каталога backend с виртуальным окружением проекта:
     python import_all.py
 
-Все задания импортируются в рамках одной транзакции. Если импорт хотя бы
-одного задания завершится ошибкой, изменения всей операции будут отменены.
+Сначала импортируются задания, затем теоретические материалы и связи между ними.
+Все операции выполняются в одной транзакции: при ошибке изменения откатываются.
 """
 
 from __future__ import annotations
@@ -15,10 +15,10 @@ from sqlalchemy.exc import SQLAlchemyError
 
 from app.core.database import SessionLocal
 from app.import_challenges import import_challenge
+from app.import_materials import import_materials
 
 
-# Список slug должен соответствовать каталогам заданий в backend/challenges/.
-# При добавлении нового задания внесите сюда его slug из challenge.json.
+# Slug должны соответствовать каталогам backend/challenges/ и challenge.json.
 CHALLENGE_SLUGS: tuple[str, ...] = (
     "crypto-01-encodings",
     "crypto-02-rsa",
@@ -47,23 +47,24 @@ CHALLENGE_SLUGS: tuple[str, ...] = (
 
 
 def main() -> int:
-    """Импортирует все задания из списка и возвращает код завершения."""
+    """Импортирует задания и теорию в рамках одной транзакции PostgreSQL."""
     challenge_count = len(CHALLENGE_SLUGS)
     print(f"Начинаем импорт {challenge_count} CTF-заданий...\n")
 
     try:
-        # Используем одну транзакцию для всего списка.
-        # Если любое задание не импортируется, SQLAlchemy отменит все изменения.
         with SessionLocal.begin() as db:
             for index, slug in enumerate(CHALLENGE_SLUGS, start=1):
                 challenge_id = import_challenge(db, slug)
                 print(
                     f"[{index:02}/{challenge_count:02}] "
-                    f"{slug}: успешно (ID: {challenge_id})"
+                    f"Задание {slug}: успешно (ID: {challenge_id})"
                 )
 
+            # Импорт материалов выполняется после заданий, поскольку манифест
+            # теории может ссылаться на созданные выше challenge ID.
+            material_count = import_materials(db)
+
     except (OSError, ValueError, SQLAlchemyError) as exc:
-        # Ожидаемые ошибки импорта выводим в консоль и завершаем программу с кодом 1.
         print(
             "\nОШИБКА: импорт не выполнен. Изменения транзакции отменены.",
             file=sys.stderr,
@@ -71,17 +72,18 @@ def main() -> int:
         print(f"{type(exc).__name__}: {exc}", file=sys.stderr)
         return 1
 
-    except Exception as exc:
-        # Неожиданные ошибки тоже не скрываем: выводим исключение и traceback.
+    except Exception:
         print(
             "\nНЕОЖИДАННАЯ ОШИБКА: импорт прерван. "
             "Изменения транзакции отменены.",
             file=sys.stderr,
         )
-        print(f"{type(exc).__name__}: {exc}", file=sys.stderr)
         raise
 
-    print(f"\nГотово: все {challenge_count} заданий успешно импортированы.")
+    print(
+        f"\nГотово: импортировано {challenge_count} заданий "
+        f"и обработано {material_count} теоретических материалов."
+    )
     return 0
 
 
