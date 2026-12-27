@@ -104,8 +104,8 @@ function FlagAnswer({ task }: { task: TaskData }) {
       const res = await submitFlag(task.topicId, task.id, flag)
       if (res.correct) setSolved(true)
       else setWrong((n) => n + 1)
-    } catch {
-      setServerError('Не удалось отправить флаг. Попробуйте позже.')
+    } catch (e) {
+      setServerError(e instanceof Error ? e.message : 'Не удалось отправить флаг. Попробуйте позже.')
     }
   }
 
@@ -247,11 +247,13 @@ function TaskView({ task }: { task: TaskData }) {
         )}
       </div>
 
-      {task.published ? (
+      <FlagAnswer task={task} />
+
+      {task.published && (
         <Link to={`/topics?category=${task.published.categoryId}`} className="inline-flex items-center gap-2 text-accent-ink hover:underline">
           <ArrowLeft size={18} aria-hidden="true" /> К заданиям
         </Link>
-      ) : <FlagAnswer task={task} />}
+      )}
     </div>
   )
 }

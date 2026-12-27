@@ -77,9 +77,26 @@ function getDemoTask(topicId: string, taskId: string): Task {
 }
 
 export async function submitFlag(topicId: string, taskId: string, flag: string): Promise<FlagResult> {
-  await new Promise((r) => setTimeout(r, 400))
-  const expected = demoFlags[Number(taskId)] ?? DEFAULT_DEMO_FLAG
-  const correct = flag.trim() === expected
-  if (correct) solvedDemo.add(`${topicId}/${taskId}`)
-  return { correct }
+  const value = flag.trim()
+
+  // Демо-задания (числовой id) проверяются локально: на бэке их нет
+  if (/^\d+$/.test(taskId)) {
+    const correct = value === (demoFlags[Number(taskId)] ?? DEFAULT_DEMO_FLAG)
+    if (correct) solvedDemo.add(`${topicId}/${taskId}`)
+    return { correct }
+  }
+
+  const token = localStorage.getItem('access_token')
+  if (!token) throw new Error('Войди в аккаунт, чтобы отправить флаг.')
+
+  const res = await fetch(`/api/v1/challenges/${encodeURIComponent(taskId)}/submit`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+    body: JSON.stringify({ flag: value }),
+  })
+  if (res.status === 401) throw new Error('Сессия истекла, войди снова.')
+  if (res.status === 404) throw new Error('Задание не найдено.')
+  if (res.status === 422) throw new Error('Некорректный флаг (не длиннее 512 символов).')
+  if (!res.ok) throw new Error('Не удалось отправить флаг. Попробуй позже.')
+  return res.json()
 }
