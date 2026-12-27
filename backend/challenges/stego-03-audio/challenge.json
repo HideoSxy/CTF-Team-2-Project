@@ -1,0 +1,18 @@
+{
+  "category": {
+    "slug": "misc",
+    "name": "Misc"
+  },
+  "topic": {
+    "slug": "audio-steganography",
+    "name": "Стеганография в аудио"
+  },
+  "title": "Пометка в сигнале",
+  "description_md": "В короткой записи спрятано начало послания. В том же файле сохранилась пометка автора с окончанием и подсказкой по сборке. Восстановите флаг в формате `flag{...}`.",
+  "difficulty": "easy",
+  "points": 150,
+  "flag_digest": "c7da5ccf137e9ae5535d1f81e4db6c0d9a0ce775ddb8be78ea5ed5edfcee2094",
+  "files": [
+    "signal.wav"
+  ]
+}

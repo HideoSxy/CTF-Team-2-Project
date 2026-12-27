@@ -1,0 +1,6 @@
+traceroute to core.lab (10.10.10.5), 30 hops max, 60 byte packets
+ 1  r1.edge.lab (10.0.0.1)  1.104 ms  1.201 ms  1.298 ms
+ 2  r2.edge.lab (10.0.0.2)  2.011 ms  2.115 ms  2.208 ms
+ 3  r3.edge.lab (10.0.0.3)  3.007 ms  3.110 ms  3.209 ms
+ 4  * * *
+ 5  r5.edge.lab (10.10.10.5)  5.002 ms  5.111 ms  5.207 ms

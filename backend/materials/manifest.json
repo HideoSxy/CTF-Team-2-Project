@@ -1,0 +1,303 @@
+{
+  "materials": [
+    {
+      "file": "crypto-stego/crypto-encodings.md",
+      "category_slug": "crypto",
+      "category_name": "Crypto",
+      "topic_slug": "encodings-xor",
+      "topic_name": "Кодировки и XOR",
+      "challenge_slugs": [
+        "crypto-01-encodings"
+      ]
+    },
+    {
+      "file": "crypto-stego/crypto-rsa.md",
+      "category_slug": "crypto",
+      "category_name": "Crypto",
+      "topic_slug": "rsa-basics",
+      "topic_name": "Основы RSA",
+      "challenge_slugs": [
+        "crypto-02-rsa"
+      ]
+    },
+    {
+      "file": "crypto-stego/stego-metadata.md",
+      "category_slug": "misc",
+      "category_name": "Misc",
+      "topic_slug": "file-metadata-steganography",
+      "topic_name": "Стеганография в метаданных",
+      "challenge_slugs": [
+        "stego-01-metadata"
+      ]
+    },
+    {
+      "file": "crypto-stego/stego-images-audio.md",
+      "category_slug": "misc",
+      "category_name": "Misc",
+      "topic_slug": "steganography-images-audio",
+      "topic_name": "Стеганография в изображениях и аудио",
+      "challenge_slugs": [
+        "stego-02-lsb",
+        "stego-03-audio"
+      ]
+    },
+    {
+      "file": "misc-network/misc-audio-stego.md",
+      "category_slug": "misc",
+      "category_name": "Misc",
+      "topic_slug": "audio-spectrograms",
+      "topic_name": "Спектрограммы",
+      "challenge_slugs": [
+        "misc-01-sstv",
+        "misc-02-spectrogram",
+        "stego-03-audio"
+      ]
+    },
+    {
+      "file": "misc-network/misc-git.md",
+      "category_slug": "misc",
+      "category_name": "Misc",
+      "topic_slug": "misc-git",
+      "topic_name": "Git, архивы и эзотерика",
+      "challenge_slugs": []
+    },
+    {
+      "file": "misc-network/misc-jail.md",
+      "category_slug": "misc",
+      "category_name": "Misc",
+      "topic_slug": "misc-jail",
+      "topic_name": "Pyjail и автоматизация",
+      "challenge_slugs": []
+    },
+    {
+      "file": "misc-network/misc-linux.md",
+      "category_slug": "misc",
+      "category_name": "Misc",
+      "topic_slug": "misc-linux",
+      "topic_name": "Linux и первый флаг",
+      "challenge_slugs": []
+    },
+    {
+      "file": "misc-network/network-services.md",
+      "category_slug": "misc",
+      "category_name": "Misc",
+      "topic_slug": "network-services",
+      "topic_name": "Сетевые сервисы и DNS",
+      "challenge_slugs": []
+    },
+    {
+      "file": "misc-network/network-wireshark.md",
+      "category_slug": "misc",
+      "category_name": "Misc",
+      "topic_slug": "network-packet-analysis",
+      "topic_name": "Сетевой анализ пакетов",
+      "challenge_slugs": [
+        "network-05-five-pieces"
+      ]
+    },
+    {
+      "file": "reverse-pwn/base-asm.md",
+      "category_slug": "reverse",
+      "category_name": "Reverse",
+      "topic_slug": "base-asm",
+      "topic_name": "Ассемблер x86-64",
+      "challenge_slugs": [
+        "reverse-b1-strings",
+        "reverse-b3-gdb"
+      ]
+    },
+    {
+      "file": "reverse-pwn/base-binary.md",
+      "category_slug": "reverse",
+      "category_name": "Reverse",
+      "topic_slug": "strings-and-binary-inspection",
+      "topic_name": "Строки и исследование бинарных файлов",
+      "challenge_slugs": [
+        "reverse-b1-strings"
+      ]
+    },
+    {
+      "file": "reverse-pwn/base-ctf-start.md",
+      "category_slug": "reverse",
+      "category_name": "Reverse",
+      "topic_slug": "base-ctf-start",
+      "topic_name": "CTF и рабочее окружение",
+      "challenge_slugs": []
+    },
+    {
+      "file": "reverse-pwn/base-tools.md",
+      "category_slug": "reverse",
+      "category_name": "Reverse",
+      "topic_slug": "base-tools",
+      "topic_name": "Инструменты реверс-инжиниринга",
+      "challenge_slugs": [
+        "reverse-b1-strings",
+        "reverse-b3-gdb"
+      ]
+    },
+    {
+      "file": "reverse-pwn/final-mini-ctf.md",
+      "category_slug": "reverse",
+      "category_name": "Reverse",
+      "topic_slug": "final-mini-ctf",
+      "topic_name": "Мини-CTF и что дальше",
+      "challenge_slugs": []
+    },
+    {
+      "file": "reverse-pwn/final-test.md",
+      "category_slug": "reverse",
+      "category_name": "Reverse",
+      "topic_slug": "final-test",
+      "topic_name": "Итоговый тест",
+      "challenge_slugs": []
+    },
+    {
+      "file": "reverse-pwn/pwn-format-string.md",
+      "category_slug": "reverse",
+      "category_name": "Reverse",
+      "topic_slug": "pwn-format-string",
+      "topic_name": "Format string",
+      "challenge_slugs": []
+    },
+    {
+      "file": "reverse-pwn/pwn-overflow.md",
+      "category_slug": "reverse",
+      "category_name": "Reverse",
+      "topic_slug": "pwn-overflow",
+      "topic_name": "Переполнение буфера и ret2win",
+      "challenge_slugs": []
+    },
+    {
+      "file": "reverse-pwn/pwn-protections.md",
+      "category_slug": "reverse",
+      "category_name": "Reverse",
+      "topic_slug": "pwn-protections",
+      "topic_name": "Защиты и шеллкод",
+      "challenge_slugs": []
+    },
+    {
+      "file": "reverse-pwn/pwn-rop.md",
+      "category_slug": "reverse",
+      "category_name": "Reverse",
+      "topic_slug": "pwn-rop",
+      "topic_name": "Введение в ROP",
+      "challenge_slugs": []
+    },
+    {
+      "file": "reverse-pwn/rev-crackme.md",
+      "category_slug": "reverse",
+      "category_name": "Reverse",
+      "topic_slug": "rev-crackme",
+      "topic_name": "Первые crackme",
+      "challenge_slugs": [
+        "reverse-b1-strings"
+      ]
+    },
+    {
+      "file": "reverse-pwn/rev-gdb.md",
+      "category_slug": "reverse",
+      "category_name": "Reverse",
+      "topic_slug": "gdb-debugging",
+      "topic_name": "Отладка и обход проверок в GDB",
+      "challenge_slugs": [
+        "reverse-b3-gdb"
+      ]
+    },
+    {
+      "file": "reverse-pwn/rev-python.md",
+      "category_slug": "reverse",
+      "category_name": "Reverse",
+      "topic_slug": "rev-python",
+      "topic_name": "Реверс Python",
+      "challenge_slugs": []
+    },
+    {
+      "file": "reverse-pwn/rev-xor.md",
+      "category_slug": "reverse",
+      "category_name": "Reverse",
+      "topic_slug": "xor-reversing",
+      "topic_name": "XOR и обратные преобразования",
+      "challenge_slugs": [
+        "reverse-b2-xor"
+      ]
+    },
+    {
+      "file": "web-osint/osint-geo.md",
+      "category_slug": "web",
+      "category_name": "Web",
+      "topic_slug": "osint-geo",
+      "topic_name": "Географический и биографический OSINT",
+      "challenge_slugs": [
+        "osint-real-02-geo",
+        "geoint-01-webcam"
+      ]
+    },
+    {
+      "file": "web-osint/osint-search.md",
+      "category_slug": "web",
+      "category_name": "Web",
+      "topic_slug": "osint-search",
+      "topic_name": "Методология открытого поиска",
+      "challenge_slugs": [
+        "osint-real-01-gutenberg"
+      ]
+    },
+    {
+      "file": "web-osint/web-http.md",
+      "category_slug": "web",
+      "category_name": "Web",
+      "topic_slug": "web-http",
+      "topic_name": "HTTP и Burp Suite",
+      "challenge_slugs": []
+    },
+    {
+      "file": "web-osint/web-sqli.md",
+      "category_slug": "web",
+      "category_name": "Web",
+      "topic_slug": "web-sqli",
+      "topic_name": "SQL-инъекции",
+      "challenge_slugs": []
+    },
+    {
+      "file": "web-osint/web-xss.md",
+      "category_slug": "web",
+      "category_name": "Web",
+      "topic_slug": "web-xss",
+      "topic_name": "XSS и контроль доступа",
+      "challenge_slugs": []
+    },
+    {
+      "file": "forensics/forensics-files/Сигнатуры_и_восстановление.md",
+      "category_slug": "forensics",
+      "category_name": "Forensics",
+      "topic_slug": "file-carving",
+      "topic_name": "Извлечение вложенных файлов",
+      "challenge_slugs": [
+        "forensics-01-postcard",
+        "forensics-02-bad-header"
+      ]
+    },
+    {
+      "file": "forensics/forensics-disk/Разделы_и_память.md",
+      "category_slug": "forensics",
+      "category_name": "Forensics",
+      "topic_slug": "disk-and-memory-forensics",
+      "topic_name": "Образ диска и память",
+      "challenge_slugs": [
+        "forensics-03-courier",
+        "forensics-04-memory"
+      ]
+    },
+    {
+      "file": "forensics/forensics-pcap/Трафик_и_журналы.md",
+      "category_slug": "forensics",
+      "category_name": "Forensics",
+      "topic_slug": "network-forensics",
+      "topic_name": "Сетевой форензик",
+      "challenge_slugs": [
+        "forensics-05-two-pieces",
+        "forensics-06-terminal"
+      ]
+    }
+  ]
+}

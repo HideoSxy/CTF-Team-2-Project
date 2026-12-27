@@ -1,0 +1,18 @@
+{
+  "category": {
+    "slug": "crypto",
+    "name": "Crypto"
+  },
+  "topic": {
+    "slug": "rsa-basics",
+    "name": "Основы RSA"
+  },
+  "title": "Карманный RSA",
+  "description_md": "В архиве оставили открытые параметры RSA и последовательность чисел. Каждое число шифрует один символ ASCII. Восстановите сообщение и сдайте флаг в формате `flag{...}`.",
+  "difficulty": "easy",
+  "points": 100,
+  "flag_digest": "0efb3070e1f7649dea59ca46d25bd8b183a3e3cca1b416617e6e92ad17ead78b",
+  "files": [
+    "public.txt"
+  ]
+}

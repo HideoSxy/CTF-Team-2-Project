@@ -1,0 +1,18 @@
+{
+  "category": {
+    "slug": "forensics",
+    "name": "Forensics"
+  },
+  "topic": {
+    "slug": "network-forensics",
+    "name": "Сетевой форензик"
+  },
+  "title": "Груз в двух частях",
+  "description_md": "Forensics · beginner · 30 мин\n\nСклад отправил клиенту архив через сайт `depot.test`. В захват попал и второй сайт с тем же адресом. Восстановите переданный архив и сдайте флаг из текстовой пломбы внутри него.\n\n**Обязательно используйте графический Wireshark** для анализа PCAP и экспорта HTTP-объекта. Для проверки архива и чтения пломбы используйте `unzip`.",
+  "difficulty": "easy",
+  "points": 100,
+  "flag_digest": "3de40be930d80dfe5c492f24a9fc0c5cf768a1b9a61118eb1fbced3daab3d427",
+  "files": [
+    "delivery.pcap"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "category": {
+    "slug": "forensics",
+    "name": "Forensics"
+  },
+  "topic": {
+    "slug": "archive-repair",
+    "name": "Восстановление архивов"
+  },
+  "title": "Сбитый заголовок",
+  "description_md": "Forensics · beginner · 25 мин\n\nПри копировании отчёта о партии один из первых трёх байтов архива gzip изменился. Остальные данные сохранились. Восстановите отчёт и сдайте флаг из его текста. Исходный файл оставьте без изменений.",
+  "difficulty": "easy",
+  "points": 100,
+  "flag_digest": "32f1778387c95e902857ca728e04471063a2cb4d4155775ace5f7b79d3443dc3",
+  "files": [
+    "batch.gz"
+  ]
+}
